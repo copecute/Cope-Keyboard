@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settings_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ui_background"
+    android:orientation="vertical">
+
+  <LinearLayout
+      android:id="@+id/settings_toolbar"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@color/ui_surface"
+      android:elevation="2dp"
+      android:gravity="center_vertical"
+      android:minHeight="56dp"
+      android:orientation="horizontal"
+      android:paddingHorizontal="8dp">
+
+    <ImageButton
+        android:id="@+id/settings_back_btn"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@null"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        android:tint="@color/ui_text_primary" />
+
+    <TextView
+        android:id="@+id/settings_toolbar_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="12dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="@string/settings_title"
+        android:textColor="@color/ui_text_primary"
+        android:textSize="19sp"
+        android:textStyle="bold" />
+  </LinearLayout>
+
+  <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/ui_border" />
+
+  <FrameLayout
+      android:id="@+id/settings_content"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1" />
+
+  <LinearLayout
+      android:id="@+id/settings_live_preview_container"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@color/ui_surface"
+      android:elevation="8dp"
+      android:orientation="vertical"
+      android:visibility="gone">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/ui_border" />
+
+    <FrameLayout
+        android:id="@+id/settings_live_preview_host"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+  </LinearLayout>
+</LinearLayout>

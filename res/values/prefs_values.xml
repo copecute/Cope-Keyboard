@@ -39,6 +39,16 @@
     <item>landscape</item>
     <item>never</item>
   </string-array>
+  <string-array name="pref_vietnamese_typing_mode_entries">
+    <item>@string/pref_vietnamese_typing_mode_telex</item>
+    <item>@string/pref_vietnamese_typing_mode_vni</item>
+    <item>@string/pref_vietnamese_typing_mode_off</item>
+  </string-array>
+  <string-array name="pref_vietnamese_typing_mode_values">
+    <item>telex</item>
+    <item>vni</item>
+    <item>off</item>
+  </string-array>
   <string-array name="pref_swipe_dist_entries">
     <item>@string/pref_swipe_dist_e_very_short</item>
     <item>@string/pref_swipe_dist_e_short</item>
@@ -83,6 +93,44 @@
     <item>hide</item>
     <item>show</item>
   </string-array>
+  <string-array name="pref_clipboard_history_duration_entries">
+    <item>@string/pref_clipboard_history_duration_1</item>
+    <item>@string/pref_clipboard_history_duration_5</item>
+    <item>@string/pref_clipboard_history_duration_30</item>
+    <item>@string/pref_clipboard_history_duration_stop</item>
+  </string-array>
+  <string-array name="pref_clipboard_history_duration_values">
+    <item>1</item>
+    <item>5</item>
+    <item>30</item>
+    <item>-1</item>
+  </string-array>
+  <string-array name="pref_app_language_entries">
+    <item>@string/pref_app_language_system</item>
+    <item>@string/pref_app_language_vi</item>
+    <item>@string/pref_app_language_en</item>
+    <item>@string/pref_app_language_zh_cn</item>
+    <item>@string/pref_app_language_zh_tw</item>
+    <item>@string/pref_app_language_ja</item>
+    <item>@string/pref_app_language_ko</item>
+    <item>@string/pref_app_language_fr</item>
+    <item>@string/pref_app_language_de</item>
+    <item>@string/pref_app_language_es</item>
+    <item>@string/pref_app_language_ru</item>
+  </string-array>
+  <string-array name="pref_app_language_values">
+    <item>system</item>
+    <item>vi</item>
+    <item>en</item>
+    <item>zh_CN</item>
+    <item>zh_TW</item>
+    <item>ja</item>
+    <item>ko</item>
+    <item>fr</item>
+    <item>de</item>
+    <item>es</item>
+    <item>ru</item>
+  </string-array>
   <string-array name="pref_change_method_key_replacement_entries">
     <item>@string/pref_change_method_key_replacement_e_picker</item>
     <item>@string/pref_change_method_key_replacement_e_prev</item>
@@ -103,58 +151,34 @@
     <item>number</item>
     <item>normal</item>
   </string-array>
-  <string-array name="pref_theme_entries">
-    <item>@string/pref_theme_e_system</item>
-    <item>@string/pref_theme_e_dark</item>
-    <item>@string/pref_theme_e_light</item>
-    <item>@string/pref_theme_e_black</item>
-    <item>@string/pref_theme_e_altblack</item>
-    <item>@string/pref_theme_e_white</item>
-    <item>@string/pref_theme_e_epaper</item>
-    <item>@string/pref_theme_e_desert</item>
-    <item>@string/pref_theme_e_jungle</item>
-    <item>@string/pref_theme_e_monet</item>
-    <item>@string/pref_theme_e_monetlight</item>
-    <item>@string/pref_theme_e_monetdark</item>
-    <item>@string/pref_theme_e_rosepine</item>
-    <item>@string/pref_theme_e_everforestlight</item>
-    <item>@string/pref_theme_e_cobalt</item>
-    <item>@string/pref_theme_e_pine</item>
-    <item>@string/pref_theme_e_epaperblack</item>
-    <item>@string/pref_theme_e_dracula</item>
-    <item>@string/pref_theme_e_gradientpurplepink</item>
+  <string-array name="pref_voice_auto_stop_seconds_entries">
+    <item>@string/pref_voice_auto_stop_off</item>
+    <item>@string/pref_voice_auto_stop_3</item>
+    <item>@string/pref_voice_auto_stop_5</item>
+    <item>@string/pref_voice_auto_stop_10</item>
   </string-array>
-  <string-array name="pref_theme_values">
-    <item>system</item>
-    <item>dark</item>
-    <item>light</item>
-    <item>black</item>
-    <item>altblack</item>
-    <item>white</item>
-    <item>epaper</item>
-    <item>desert</item>
-    <item>jungle</item>
-    <item>monet</item>
-    <item>monetlight</item>
-    <item>monetdark</item>
-    <item>rosepine</item>
-    <item>everforestlight</item>
-    <item>cobalt</item>
-    <item>pine</item>
-    <item>epaperblack</item>
-    <item>dracula</item>
-    <item>gradientpurplepink</item>
-  </string-array>
-  <string-array name="pref_clipboard_history_duration_entries">
-    <item>@string/pref_clipboard_history_duration_1</item>
-    <item>@string/pref_clipboard_history_duration_5</item>
-    <item>@string/pref_clipboard_history_duration_30</item>
-    <item>@string/pref_clipboard_history_duration_stop</item>
-  </string-array>
-  <string-array name="pref_clipboard_history_duration_values">
-    <item>1</item>
+  <string-array name="pref_voice_auto_stop_seconds_values">
+    <item>0</item>
+    <item>3</item>
     <item>5</item>
-    <item>30</item>
-    <item>-1</item>
+    <item>10</item>
+  </string-array>
+  <string-array name="pref_voice_language_entries">
+    <item>@string/pref_voice_lang_auto</item>
+    <item>@string/pref_voice_lang_vi</item>
+    <item>@string/pref_voice_lang_en_us</item>
+    <item>@string/pref_voice_lang_en_gb</item>
+    <item>@string/pref_voice_lang_ja</item>
+    <item>@string/pref_voice_lang_ko</item>
+    <item>@string/pref_voice_lang_zh</item>
+  </string-array>
+  <string-array name="pref_voice_language_values">
+    <item>auto</item>
+    <item>vi_VN</item>
+    <item>en_US</item>
+    <item>en_GB</item>
+    <item>ja_JP</item>
+    <item>ko_KR</item>
+    <item>zh_CN</item>
   </string-array>
 </resources>

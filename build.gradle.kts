@@ -9,15 +9,17 @@ dependencies {
   // Following versions of androidx.window require sdk version 23
   implementation("androidx.window:window-java:1.4.0")
   implementation("androidx.core:core:1.16.0") // Version 1.17.0 available with sdk 36
+  implementation("com.google.mlkit:translate:17.0.3")
+  implementation("com.google.mlkit:language-id:17.0.6")
   testImplementation("junit:junit:4.13.2")
 }
 
 android {
-  namespace = "juloo.keyboard2"
+  namespace = "com.copecute.keyboard"
   compileSdkVersion = "android-36"
 
   defaultConfig {
-    applicationId = "juloo.keyboard2"
+    applicationId = "com.copecute.keyboard"
     minSdk = 21
     targetSdk { version = release(36) }
     versionCode = 59
@@ -25,10 +27,14 @@ android {
     vectorDrawables.generatedDensities() // Reproducibility
   }
 
+  androidResources {
+    noCompress += listOf("dict")
+  }
+
   sourceSets {
     named("main") {
       manifest.srcFile("AndroidManifest.xml")
-      java.srcDirs("srcs/juloo.keyboard2", "vendor/cdict/java/juloo.cdict")
+      java.srcDirs("srcs/com.copecute.keyboard", "vendor/cdict/java/juloo.cdict")
       res.srcDirs("res", "build/generated-resources")
       assets.srcDirs("assets")
     }
@@ -76,7 +82,10 @@ android {
       isShrinkResources = true
       isDebuggable = false
       resValue("string", "app_name", "@string/app_name_release")
-      signingConfig = signingConfigs["release"]
+      signingConfig = if (System.getenv("RELEASE_KEYSTORE") != null)
+        signingConfigs["release"]
+      else
+        signingConfigs["debug"]
       isCrunchPngs = false // Reproducibility
     }
 
@@ -118,10 +127,26 @@ val buildKeyboardFont by tasks.registering(Exec::class) {
   commandLine("fontforge", "-lang=ff", "-script", "build.pe", out.asFile.absolutePath, *svgFiles)
 }
 
+fun resolvePythonExecutable(): String {
+  val localPy3 = File(System.getProperty("user.home"), "AppData/Local/Python/bin/python3.exe")
+  if (localPy3.exists()) return localPy3.absolutePath
+  val pathEnv = System.getenv("PATH") ?: ""
+  for (dir in pathEnv.split(File.pathSeparator)) {
+    if (dir.contains("WindowsApps", ignoreCase = true)) continue
+    for (name in listOf("python3.exe", "python.exe", "python3", "python")) {
+      val f = File(dir, name)
+      if (f.exists() && f.isFile) return f.absolutePath
+    }
+  }
+  return "python"
+}
+
+val pythonExe = resolvePythonExecutable()
+
 val genEmojis by tasks.registering(Exec::class) {
   doFirst { println("\nGenerating res/raw/emojis.txt") }
   workingDir = projectDir
-  commandLine("python", "gen_emoji.py")
+  commandLine(pythonExe, "gen_emoji.py")
 }
 
 val genLayoutsList by tasks.registering(Exec::class) {
@@ -129,17 +154,17 @@ val genLayoutsList by tasks.registering(Exec::class) {
   outputs.file(projectDir.resolve("res/values/layouts.xml"))
   doFirst { println("\nGenerating res/values/layouts.xml") }
   workingDir = projectDir
-  commandLine("python", "gen_layouts.py")
+  commandLine(pythonExe, "gen_layouts.py")
 }
 
 val genPrefs by tasks.registering(Exec::class) {
   inputs.file(projectDir.resolve("scripts/gen_prefs.py"))
   outputs.file(projectDir.resolve("res/xml/settings.xml"))
   outputs.file(projectDir.resolve("res/values/prefs_values.xml"))
-  outputs.file(projectDir.resolve("srcs/juloo.keyboard2/ConfigPrefs.java"))
+  outputs.file(projectDir.resolve("srcs/com.copecute.keyboard/ConfigPrefs.java"))
   doFirst { println("\nGenerating the preferences") }
   workingDir = projectDir
-  commandLine("python", "scripts/gen_prefs.py")
+  commandLine(pythonExe, "scripts/gen_prefs.py")
 }
 
 val genMethodXml by tasks.registering(Exec::class) {
@@ -150,21 +175,21 @@ val genMethodXml by tasks.registering(Exec::class) {
   doFirst { println("\nGenerating res/xml/method.xml") }
   doFirst { standardOutput = FileOutputStream(out) }
   workingDir = projectDir
-  commandLine("python", "gen_method_xml.py")
+  commandLine(pythonExe, "gen_method_xml.py")
 }
 
 val checkKeyboardLayouts by tasks.registering(Exec::class) {
   inputs.dir(projectDir.resolve("srcs/layouts"))
-  inputs.file(projectDir.resolve("srcs/juloo.keyboard2/KeyValue.java"))
+  inputs.file(projectDir.resolve("srcs/com.copecute.keyboard/KeyValue.java"))
   outputs.file(projectDir.resolve("check_layout.output"))
   doFirst { println("\nChecking layouts") }
   workingDir = projectDir
-  commandLine("python", "check_layout.py")
+  commandLine(pythonExe, "check_layout.py")
 }
 
 val compileComposeSequences by tasks.registering(Exec::class) {
   val `in` = projectDir.resolve("srcs/compose")
-  val out = projectDir.resolve("srcs/juloo.keyboard2/ComposeKeyData.java")
+  val out = projectDir.resolve("srcs/com.copecute.keyboard/ComposeKeyData.java")
   inputs.dir(`in`)
   outputs.file(out)
   doFirst { println("\nGenerating $out") }
@@ -172,7 +197,7 @@ val compileComposeSequences by tasks.registering(Exec::class) {
     !it.name.endsWith(".py") && !it.name.endsWith(".md")
   }!!.map { it.absolutePath }.toTypedArray()
   workingDir = projectDir
-  commandLine("python", `in`.resolve("compile.py").absolutePath, *sequences)
+  commandLine(pythonExe, `in`.resolve("compile.py").absolutePath, *sequences)
   doFirst { standardOutput = FileOutputStream(out) }
 }
 

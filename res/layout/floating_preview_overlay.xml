@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/preview_overlay_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+  <View
+      android:id="@+id/preview_scrim"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:background="#66000000"
+      android:visibility="gone" />
+
+  <LinearLayout
+      android:id="@+id/preview_sheet"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_gravity="bottom"
+      android:background="@drawable/ui_preview_sheet_bg"
+      android:clickable="true"
+      android:elevation="16dp"
+      android:focusable="true"
+      android:orientation="vertical"
+      android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="6dp">
+
+      <TextView
+          android:id="@+id/preview_layout_name"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:textColor="@color/ui_text_primary"
+          android:textSize="14sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/preview_vi_mode_badge"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="8dp"
+          android:background="@drawable/ui_pill_accent_bg"
+          android:clickable="true"
+          android:focusable="true"
+          android:paddingHorizontal="10dp"
+          android:paddingVertical="4dp"
+          android:textColor="@color/ui_accent_text"
+          android:textSize="12sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/preview_switch_layout_btn"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="6dp"
+          android:background="@drawable/ui_button_secondary_bg"
+          android:clickable="true"
+          android:focusable="true"
+          android:paddingHorizontal="10dp"
+          android:paddingVertical="4dp"
+          android:text="@string/preview_switch_layout"
+          android:textColor="@color/ui_text_primary"
+          android:textSize="12sp" />
+
+      <TextView
+          android:id="@+id/preview_clear_btn"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="6dp"
+          android:background="@drawable/ui_button_secondary_bg"
+          android:clickable="true"
+          android:focusable="true"
+          android:paddingHorizontal="10dp"
+          android:paddingVertical="4dp"
+          android:text="@string/preview_clear"
+          android:textColor="@color/ui_text_primary"
+          android:textSize="12sp" />
+
+      <ImageButton
+          android:id="@+id/preview_close_btn"
+          android:layout_width="32dp"
+          android:layout_height="32dp"
+          android:layout_marginStart="6dp"
+          android:background="?android:attr/selectableItemBackgroundBorderless"
+          android:contentDescription="@string/preview_close"
+          android:padding="6dp"
+          android:scaleType="fitCenter"
+          android:src="@drawable/ic_close"
+          android:tint="@color/ui_text_primary" />
+    </LinearLayout>
+
+    <com.copecute.keyboard.PreviewEditText
+        android:id="@+id/preview_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/ui_input_bg"
+        android:hint="@string/preview_input_hint"
+        android:importantForAutofill="no"
+        android:inputType="textMultiLine|textCapSentences"
+        android:maxLines="3"
+        android:minHeight="42dp"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        android:textColor="@color/ui_text_primary"
+        android:textColorHint="@color/ui_text_secondary"
+        android:textSize="15sp" />
+
+    <FrameLayout
+        android:id="@+id/preview_keyboard_host"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+  </LinearLayout>
+
+  <LinearLayout
+      android:id="@+id/preview_fab"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_gravity="bottom|end"
+      android:layout_marginEnd="16dp"
+      android:layout_marginBottom="16dp"
+      android:background="@drawable/ui_fab_bg"
+      android:clickable="true"
+      android:elevation="8dp"
+      android:focusable="true"
+      android:gravity="center_vertical"
+      android:minHeight="48dp"
+      android:orientation="horizontal"
+      android:paddingHorizontal="18dp"
+      android:paddingVertical="12dp">
+
+    <ImageView
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:contentDescription="@string/preview_button_label"
+        android:src="@drawable/ic_keyboard"
+        android:tint="@color/ui_fab_fg" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:includeFontPadding="false"
+        android:singleLine="true"
+        android:text="@string/preview_button_label"
+        android:textColor="@color/ui_fab_fg"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+  </LinearLayout>
+</FrameLayout>

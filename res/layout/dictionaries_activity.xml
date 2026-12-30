@@ -1,11 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:fitsSystemWindows="true">
-  <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:orientation="vertical">
-    <TextView style="@style/paragraph" android:text="@string/dictionaries_installed"/>
-    <juloo.keyboard2.dict.DictionaryListView android:id="@+id/dictionaries_list_installed" content="installed" style="@style/dictionary_list_view"/>
-    <Button android:id="@+id/dictionaries_import_button" style="@style/dictionary_import_button" android:text="@string/dictionaries_import_button"/>
-    <TextView style="@style/paragraph" android:text="@string/dictionaries_available"/>
-    <juloo.keyboard2.dict.DictionaryListView android:id="@+id/dictionaries_list_locales" content="locales" style="@style/dictionary_list_view"/>
-    <juloo.keyboard2.dict.DictionaryListView android:id="@+id/dictionaries_list_all" content="all" style="@style/dictionary_list_view"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ui_background"
+    android:orientation="vertical">
+
+  <LinearLayout
+      android:id="@+id/dictionaries_toolbar"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@color/ui_surface"
+      android:elevation="2dp"
+      android:gravity="center_vertical"
+      android:minHeight="56dp"
+      android:orientation="horizontal"
+      android:paddingHorizontal="8dp">
+
+    <ImageButton
+        android:id="@+id/dictionaries_back_btn"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@null"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        android:tint="@color/ui_text_primary" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="12dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="@string/pref_screen_dictionaries_title"
+        android:textColor="@color/ui_text_primary"
+        android:textSize="19sp"
+        android:textStyle="bold" />
   </LinearLayout>
-</ScrollView>
+
+  <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/ui_border" />
+
+  <ScrollView
+      android:id="@+id/dictionaries_scroll"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:background="@color/ui_background"
+      android:clipToPadding="false"
+      android:fillViewport="true"
+      android:paddingBottom="88dp">
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:paddingTop="16dp"
+      android:paddingBottom="16dp">
+
+    <LinearLayout style="@style/ui_card">
+      <TextView
+          style="@style/ui_section_title"
+          android:text="@string/dictionaries_installed" />
+      <com.copecute.keyboard.dict.DictionaryListView
+          android:id="@+id/dictionaries_list_installed"
+          content="installed"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content" />
+      <Button
+          android:id="@+id/dictionaries_import_button"
+          style="@style/ui_btn_primary"
+          android:text="@string/dictionaries_import_button" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/ui_card">
+      <TextView
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginBottom="10dp"
+          android:text="@string/dictionaries_available"
+          android:textColor="@color/ui_text_secondary"
+          android:textSize="13sp" />
+      <com.copecute.keyboard.dict.DictionaryListView
+          android:id="@+id/dictionaries_list_locales"
+          content="locales"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content" />
+      <com.copecute.keyboard.dict.DictionaryListView
+          android:id="@+id/dictionaries_list_all"
+          content="all"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content" />
+    </LinearLayout>
+  </LinearLayout>
+  </ScrollView>
+</LinearLayout>

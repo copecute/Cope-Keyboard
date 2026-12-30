@@ -1,12 +1,239 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:hardwareAccelerated="false" android:orientation="vertical" android:background="?attr/colorKeyboard">
-  <juloo.keyboard2.suggestions.CandidatesView android:id="@+id/candidates_view" style="@style/candidates_view">
-    <TextView android:id="@+id/candidates_emoji" style="@style/candidates_emoji"/>
-    <TextView android:id="@+id/candidates_left" style="@style/candidates_item"/>
-    <TextView android:id="@+id/candidates_middle" style="@style/candidates_item"/>
-    <TextView android:id="@+id/candidates_right" style="@style/candidates_item"/>
-    <TextView android:id="@+id/candidates_lang_name" style="@style/candidates_lang_name"/>
-    <Button android:id="@+id/dictionary_switch" style="@style/change_dictionary"/>
-  </juloo.keyboard2.suggestions.CandidatesView>
-  <juloo.keyboard2.Keyboard2View android:id="@+id/keyboard_view" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:hardwareAccelerated="false"
+    android:orientation="vertical"
+    android:background="?attr/colorKeyboard">
+
+  <!-- Gboard-style Translate bar (shown above toolbar when Translate Mode is active) -->
+  <LinearLayout
+      android:id="@+id/translate_bar_container"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:paddingHorizontal="10dp"
+      android:paddingTop="8dp"
+      android:paddingBottom="4dp"
+      android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+      <ImageButton
+          android:id="@+id/translate_back_btn"
+          android:layout_width="34dp"
+          android:layout_height="34dp"
+          android:background="?android:attr/selectableItemBackgroundBorderless"
+          android:contentDescription="@null"
+          android:padding="6dp"
+          android:scaleType="fitCenter"
+          android:src="@drawable/ic_arrow_back" />
+
+      <TextView
+          android:id="@+id/translate_src_btn"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="6dp"
+          android:layout_weight="1"
+          android:ellipsize="end"
+          android:gravity="center"
+          android:maxLines="1"
+          android:paddingHorizontal="10dp"
+          android:paddingVertical="7dp"
+          android:textSize="13sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/translate_swap_btn"
+          android:layout_width="36dp"
+          android:layout_height="34dp"
+          android:gravity="center"
+          android:text="⇄"
+          android:textSize="17sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/translate_dst_btn"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:ellipsize="end"
+          android:gravity="center"
+          android:maxLines="1"
+          android:paddingHorizontal="10dp"
+          android:paddingVertical="7dp"
+          android:textSize="13sp"
+          android:textStyle="bold" />
+
+      <ImageButton
+          android:id="@+id/translate_model_btn"
+          android:layout_width="32dp"
+          android:layout_height="32dp"
+          android:layout_marginStart="4dp"
+          android:background="?android:attr/selectableItemBackgroundBorderless"
+          android:contentDescription="@null"
+          android:padding="6dp"
+          android:scaleType="fitCenter"
+          android:src="@drawable/ic_delete"
+          android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+      <EditText
+          android:id="@+id/translate_input"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:hint="@string/translate_input_hint"
+          android:imeOptions="actionDone"
+          android:inputType="text|textMultiLine"
+          android:maxLines="2"
+          android:paddingHorizontal="14dp"
+          android:paddingVertical="9dp"
+          android:textSize="14sp" />
+
+      <FrameLayout
+          android:layout_width="36dp"
+          android:layout_height="36dp"
+          android:layout_marginStart="6dp">
+
+        <ImageButton
+            android:id="@+id/translate_commit_btn"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:padding="7dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_toolbar_check" />
+
+        <ProgressBar
+            android:id="@+id/translate_commit_progress"
+            style="?android:attr/progressBarStyleSmall"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:visibility="gone" />
+      </FrameLayout>
+    </LinearLayout>
+  </LinearLayout>
+
+  <com.copecute.keyboard.suggestions.CandidatesView
+      android:id="@+id/candidates_view"
+      style="@style/candidates_view">
+
+    <ImageButton
+        android:id="@+id/toolbar_menu_btn"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="4dp"
+        android:layout_gravity="center_vertical"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@null"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_toolbar_menu" />
+
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+      <LinearLayout
+          android:id="@+id/candidates_suggestions_group"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:orientation="horizontal"
+          android:gravity="center_vertical"
+          android:visibility="gone">
+        <TextView android:id="@+id/candidates_emoji" style="@style/candidates_emoji"/>
+        <TextView android:id="@+id/candidates_left" style="@style/candidates_item"/>
+        <TextView android:id="@+id/candidates_middle" style="@style/candidates_item"/>
+        <TextView android:id="@+id/candidates_right" style="@style/candidates_item"/>
+      </LinearLayout>
+
+      <HorizontalScrollView
+          android:id="@+id/candidates_toolbar_group"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:scrollbars="none"
+          android:fillViewport="true">
+        <LinearLayout
+            android:id="@+id/candidates_toolbar_icons"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center" />
+      </HorizontalScrollView>
+    </FrameLayout>
+
+    <TextView android:id="@+id/candidates_lang_name" style="@style/candidates_lang_name" android:visibility="gone"/>
+    <Button android:id="@+id/dictionary_switch" style="@style/change_dictionary" android:visibility="gone"/>
+
+    <ImageButton
+        android:id="@+id/toolbar_voice_btn"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="4dp"
+        android:layout_gravity="center_vertical"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@null"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_toolbar_mic" />
+  </com.copecute.keyboard.suggestions.CandidatesView>
+
+  <FrameLayout
+      android:id="@+id/keyboard_body_frame"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content">
+
+    <com.copecute.keyboard.Keyboard2View
+        android:id="@+id/keyboard_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <LinearLayout
+        android:id="@+id/tools_menu_pane"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/text_edit_pane"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+      <LinearLayout
+          android:id="@+id/text_edit_content"
+          android:layout_width="match_parent"
+          android:layout_height="@dimen/clipboard_view_height"
+          android:orientation="vertical" />
+
+      <com.copecute.keyboard.Keyboard2View
+          android:id="@+id/text_edit_bottom_keyboard"
+          layout="@xml/clipboard_bottom_row"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:background="?attr/colorKeyboard" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/voice_pane"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone" />
+  </FrameLayout>
 </LinearLayout>

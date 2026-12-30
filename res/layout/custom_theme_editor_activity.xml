@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ui_background"
+    android:orientation="vertical">
+
+  <!-- Toolbar -->
+  <LinearLayout
+      android:id="@+id/theme_editor_toolbar"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@color/ui_surface"
+      android:elevation="2dp"
+      android:gravity="center_vertical"
+      android:minHeight="56dp"
+      android:orientation="horizontal"
+      android:paddingHorizontal="8dp">
+
+    <ImageButton
+        android:id="@+id/theme_editor_back_btn"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@null"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        android:tint="@color/ui_text_primary" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_weight="1"
+        android:text="@string/theme_editor_title"
+        android:textColor="@color/ui_text_primary"
+        android:textSize="19sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/theme_editor_save_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/ui_button_primary_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
+        android:text="@string/theme_picker_apply"
+        android:textColor="@color/ui_fab_fg"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+  </LinearLayout>
+
+  <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/ui_border" />
+
+  <!-- Live preview -->
+  <FrameLayout
+      android:id="@+id/theme_editor_preview_host"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@color/ui_surface" />
+
+  <!-- Tab bar: Visual / JSON -->
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@color/ui_surface"
+      android:orientation="horizontal"
+      android:paddingHorizontal="12dp"
+      android:paddingVertical="8dp">
+
+    <TextView
+        android:id="@+id/theme_editor_tab_visual"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@drawable/ui_chip_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingVertical="8dp"
+        android:text="@string/theme_editor_tab_visual"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/theme_editor_tab_json"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:background="@drawable/ui_chip_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingVertical="8dp"
+        android:text="@string/theme_editor_tab_json"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+  </LinearLayout>
+
+  <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/ui_border" />
+
+  <!-- Visual tab content -->
+  <ScrollView
+      android:id="@+id/theme_editor_visual_scroll"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:clipToPadding="false"
+      android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:id="@+id/theme_editor_visual_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp" />
+  </ScrollView>
+
+  <!-- JSON tab content -->
+  <LinearLayout
+      android:id="@+id/theme_editor_json_container"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:orientation="vertical"
+      android:padding="12dp"
+      android:visibility="gone">
+
+    <EditText
+        android:id="@+id/theme_editor_json_input"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/ui_input_bg"
+        android:gravity="top|start"
+        android:inputType="textMultiLine|textNoSuggestions"
+        android:padding="12dp"
+        android:scrollbars="vertical"
+        android:textColor="@color/ui_text_primary"
+        android:textSize="12sp"
+        android:typeface="monospace" />
+  </LinearLayout>
+</LinearLayout>

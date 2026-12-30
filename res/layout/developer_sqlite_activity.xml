@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ui_background"
+    android:orientation="vertical">
+
+  <LinearLayout
+      android:id="@+id/dev_toolbar"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@color/ui_surface"
+      android:elevation="2dp"
+      android:gravity="center_vertical"
+      android:minHeight="56dp"
+      android:orientation="horizontal"
+      android:paddingHorizontal="8dp">
+
+    <ImageButton
+        android:id="@+id/dev_back_btn"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@null"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        android:tint="@color/ui_text_primary" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_weight="1"
+        android:text="@string/dev_sqlite_section"
+        android:textColor="@color/ui_text_primary"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/dev_clear_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/ui_button_secondary_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="7dp"
+        android:text="@string/dev_clear_table"
+        android:textColor="#FFDC2626"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+  </LinearLayout>
+
+  <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/ui_border" />
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@color/ui_surface"
+      android:orientation="vertical"
+      android:paddingHorizontal="12dp"
+      android:paddingVertical="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+      <TextView
+          android:id="@+id/dev_tab_words"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:background="@drawable/ui_chip_bg"
+          android:clickable="true"
+          android:focusable="true"
+          android:gravity="center"
+          android:paddingVertical="8dp"
+          android:text="user_words"
+          android:textSize="13sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/dev_tab_bigrams"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="8dp"
+          android:layout_weight="1"
+          android:background="@drawable/ui_chip_bg"
+          android:clickable="true"
+          android:focusable="true"
+          android:gravity="center"
+          android:paddingVertical="8dp"
+          android:text="user_bigrams"
+          android:textSize="13sp"
+          android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+      <EditText
+          android:id="@+id/dev_search_edit"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:background="@drawable/ui_input_bg"
+          android:hint="@string/dev_search_hint"
+          android:paddingHorizontal="12dp"
+          android:paddingVertical="8dp"
+          android:singleLine="true"
+          android:textColor="@color/ui_text_primary"
+          android:textColorHint="@color/ui_text_secondary"
+          android:textSize="13sp" />
+
+      <TextView
+          android:id="@+id/dev_count_tv"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="10dp"
+          android:textColor="@color/ui_text_secondary"
+          android:textSize="12sp"
+          android:textStyle="bold" />
+    </LinearLayout>
+  </LinearLayout>
+
+  <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/ui_border" />
+
+  <ScrollView
+      android:id="@+id/dev_scroll"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:clipToPadding="false"
+      android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:id="@+id/dev_rows_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp" />
+  </ScrollView>
+</LinearLayout>

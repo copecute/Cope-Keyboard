@@ -1,12 +1,204 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="?attr/colorKeyboard" android:hardwareAccelerated="false">
-  <ScrollView android:layout_width="fill_parent" android:layout_height="@dimen/clipboard_view_height">
-    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
-      <juloo.keyboard2.ClipboardHistoryCheckBox android:text="@string/clipboard_history_heading" style="@style/clipboardHeading" android:layout_width="fill_parent" android:layout_height="wrap_content"/>
-      <juloo.keyboard2.ClipboardHistoryView android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:divider="?attr/clipboard_divider_color" android:dividerHeight="?attr/clipboard_divider_height"/>
-      <TextView android:text="@string/clipboard_pin_heading" style="@style/clipboardHeading" android:layout_width="fill_parent" android:layout_height="wrap_content"/>
-      <juloo.keyboard2.ClipboardPinView android:id="@+id/clipboard_pin_view" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:divider="?attr/clipboard_divider_color" android:dividerHeight="?attr/clipboard_divider_height"/>
+<com.copecute.keyboard.ClipboardPaneView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/colorKeyboard"
+    android:hardwareAccelerated="false"
+    android:orientation="vertical">
+
+  <!-- Top Bar -->
+  <LinearLayout
+      android:id="@+id/clipboard_top_bar"
+      android:layout_width="match_parent"
+      android:layout_height="44dp"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      android:paddingHorizontal="6dp">
+
+    <ImageButton
+        android:id="@+id/clipboard_back_btn"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@null"
+        android:padding="7dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back" />
+
+    <TextView
+        android:id="@+id/clipboard_title_tv"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:text="@string/key_descr_clipboard"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/clipboard_screenshot_perm_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="30dp"
+        android:layout_marginEnd="6dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingHorizontal="10dp"
+        android:text="@string/clipboard_allow_screenshots"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <com.copecute.keyboard.ClipboardHistoryCheckBox
+        android:id="@+id/clipboard_history_toggle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="4dp"
+        android:buttonTint="?attr/colorLabelActivated"
+        android:text="" />
+
+    <TextView
+        android:id="@+id/clipboard_select_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="30dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingHorizontal="10dp"
+        android:text="@string/clipboard_select_mode"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- Multi-select action buttons -->
+    <TextView
+        android:id="@+id/clipboard_select_all_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="30dp"
+        android:layout_marginEnd="6dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingHorizontal="10dp"
+        android:text="@string/clipboard_select_all"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/clipboard_delete_selected_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="30dp"
+        android:layout_marginEnd="6dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingHorizontal="10dp"
+        android:text="@string/clipboard_delete_selected"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/clipboard_done_select_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="30dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingHorizontal="10dp"
+        android:text="@string/clipboard_done"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+  </LinearLayout>
+
+  <!-- Dual Grid Container: Left = Recent (50%), Right = Pinned (50%) -->
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="@dimen/clipboard_view_height"
+      android:baselineAligned="false"
+      android:orientation="horizontal">
+
+    <!-- Left Half: Recent -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingHorizontal="4dp"
+        android:paddingBottom="4dp">
+
+      <TextView
+          android:id="@+id/clipboard_recent_header"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingHorizontal="6dp"
+          android:paddingVertical="4dp"
+          android:text="@string/clipboard_history_heading"
+          android:textSize="12sp"
+          android:textStyle="bold" />
+
+      <ScrollView
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_weight="1"
+          android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/clipboard_recent_grid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+      </ScrollView>
     </LinearLayout>
-  </ScrollView>
-  <juloo.keyboard2.Keyboard2View layout="@xml/clipboard_bottom_row" android:layout_width="fill_parent" android:layout_height="wrap_content" android:background="?attr/colorKeyboard"/>
-</LinearLayout>
+
+    <View
+        android:id="@+id/clipboard_center_divider"
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginVertical="6dp"
+        android:background="?attr/clipboard_divider_color" />
+
+    <!-- Right Half: Pinned -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingHorizontal="4dp"
+        android:paddingBottom="4dp">
+
+      <TextView
+          android:id="@+id/clipboard_pinned_header"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingHorizontal="6dp"
+          android:paddingVertical="4dp"
+          android:text="@string/clipboard_pin_heading"
+          android:textSize="12sp"
+          android:textStyle="bold" />
+
+      <ScrollView
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_weight="1"
+          android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/clipboard_pinned_grid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+      </ScrollView>
+    </LinearLayout>
+  </LinearLayout>
+
+  <com.copecute.keyboard.Keyboard2View
+      android:id="@+id/clipboard_bottom_keyboard"
+      layout="@xml/clipboard_bottom_row"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="?attr/colorKeyboard" />
+</com.copecute.keyboard.ClipboardPaneView>

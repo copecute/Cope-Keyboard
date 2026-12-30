@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<keyboard bottom_row="false">
+  <row scale="10" height="0.78">
+    <key role="action" key0="f1"/>
+    <key role="action" key0="f2"/>
+    <key role="action" key0="f3"/>
+    <key role="action" key0="f4"/>
+    <key role="action" key0="f5"/>
+    <key role="action" key0="f6"/>
+    <key role="action" key0="f7"/>
+    <key role="action" key0="f8"/>
+    <key role="action" key0="f9"/>
+    <key role="action" key0="f10"/>
+    <key role="action" key0="f11"/>
+    <key role="action" key0="f12"/>
+  </row>
+  <row>
+    <key key0="~"/>
+    <key key0="`"/>
+    <key key0="|"/>
+    <key key0="•"/>
+    <key key0="√"/>
+    <key key0="π"/>
+    <key key0="÷"/>
+    <key key0="×"/>
+    <key key0="§"/>
+    <key key0="∆"/>
+  </row>
+  <row>
+    <key key0="£"/>
+    <key key0="€"/>
+    <key key0="$"/>
+    <key key0="¢"/>
+    <key key0="^"/>
+    <key key0="°"/>
+    <key key0="="/>
+    <key key0="{"/>
+    <key key0="}"/>
+    <key key0="\\"/>
+  </row>
+  <row>
+    <key width="1.5" role="action" key0="switch_numeric_page1" key2="switch_greekmath"/>
+    <key key0="%"/>
+    <key key0="©"/>
+    <key key0="®"/>
+    <key key0="™"/>
+    <key key0="✓"/>
+    <key key0="["/>
+    <key key0="]"/>
+    <key width="1.5" role="action" key0="backspace" key2="delete"/>
+  </row>
+  <row height="0.95">
+    <key width="1.5" role="action" key0="switch_text" key1="ctrl" key2="fn" key3="loc alt"/>
+    <key width="1.0" key0="&lt;"/>
+    <key width="5.0" role="space_bar" key0="space" key5="cursor_left" key6="cursor_right" key1="loc compose"/>
+    <key width="1.0" key0="&gt;"/>
+    <key width="1.5" role="action" key0="enter" key2="action" key1="±"/>
+  </row>
+</keyboard>

@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ui_background"
+    android:orientation="vertical">
+
+  <!-- Toolbar -->
+  <LinearLayout
+      android:id="@+id/theme_picker_toolbar"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@color/ui_surface"
+      android:elevation="2dp"
+      android:gravity="center_vertical"
+      android:minHeight="56dp"
+      android:orientation="horizontal"
+      android:paddingHorizontal="8dp">
+
+    <ImageButton
+        android:id="@+id/theme_picker_back_btn"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@null"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_arrow_back"
+        android:tint="@color/ui_text_primary" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_weight="1"
+        android:text="@string/theme_picker_title"
+        android:textColor="@color/ui_text_primary"
+        android:textSize="19sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/theme_picker_import_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/ui_button_secondary_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="7dp"
+        android:text="@string/theme_picker_import_json"
+        android:textColor="@color/ui_accent_text"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+  </LinearLayout>
+
+  <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/ui_border" />
+
+  <!-- Light / Dark mode pair selector -->
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@color/ui_surface"
+      android:orientation="horizontal"
+      android:paddingHorizontal="12dp"
+      android:paddingTop="8dp"
+      android:paddingBottom="4dp">
+
+    <TextView
+        android:id="@+id/theme_picker_mode_light"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@drawable/ui_chip_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingVertical="8dp"
+        android:text="@string/pref_theme_light"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/theme_picker_mode_dark"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:background="@drawable/ui_chip_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingVertical="8dp"
+        android:text="@string/pref_theme_dark"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+  </LinearLayout>
+
+  <!-- Live rendered keyboard preview -->
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@color/ui_surface"
+      android:orientation="vertical"
+      android:paddingTop="8dp"
+      android:paddingBottom="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingBottom="6dp">
+
+      <TextView
+          android:id="@+id/theme_picker_selected_name"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:textColor="@color/ui_text_primary"
+          android:textSize="15sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/theme_picker_copy_btn"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:background="@drawable/ui_button_secondary_bg"
+          android:clickable="true"
+          android:focusable="true"
+          android:paddingHorizontal="10dp"
+          android:paddingVertical="5dp"
+          android:text="@string/theme_picker_copy"
+          android:textColor="@color/ui_text_primary"
+          android:textSize="12sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/theme_picker_edit_btn"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="6dp"
+          android:background="@drawable/ui_button_secondary_bg"
+          android:clickable="true"
+          android:focusable="true"
+          android:paddingHorizontal="10dp"
+          android:paddingVertical="5dp"
+          android:text="@string/theme_picker_edit"
+          android:textColor="@color/ui_text_primary"
+          android:textSize="12sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/theme_picker_export_btn"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="6dp"
+          android:background="@drawable/ui_button_secondary_bg"
+          android:clickable="true"
+          android:focusable="true"
+          android:paddingHorizontal="10dp"
+          android:paddingVertical="5dp"
+          android:text="@string/theme_picker_export"
+          android:textColor="@color/ui_text_primary"
+          android:textSize="12sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/theme_picker_delete_btn"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="6dp"
+          android:background="@drawable/ui_button_secondary_bg"
+          android:clickable="true"
+          android:focusable="true"
+          android:paddingHorizontal="10dp"
+          android:paddingVertical="5dp"
+          android:text="@string/theme_picker_delete"
+          android:textColor="#DC2626"
+          android:textSize="12sp"
+          android:textStyle="bold" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/theme_picker_preview_host"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+  </LinearLayout>
+
+  <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/ui_border" />
+
+  <!-- Scrollable theme list -->
+  <ScrollView
+      android:id="@+id/theme_picker_scroll"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:clipToPadding="false"
+      android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+      <TextView
+          android:id="@+id/theme_picker_custom_header"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingHorizontal="4dp"
+          android:paddingBottom="6dp"
+          android:text="@string/theme_picker_custom_section"
+          android:textAllCaps="true"
+          android:textColor="@color/ui_accent"
+          android:textSize="12sp"
+          android:textStyle="bold" />
+
+      <LinearLayout
+          android:id="@+id/theme_picker_custom_list"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginBottom="12dp"
+          android:orientation="vertical" />
+
+      <TextView
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingHorizontal="4dp"
+          android:paddingBottom="6dp"
+          android:text="@string/theme_picker_builtin_section"
+          android:textAllCaps="true"
+          android:textColor="@color/ui_accent"
+          android:textSize="12sp"
+          android:textStyle="bold" />
+
+      <LinearLayout
+          android:id="@+id/theme_picker_builtin_list"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical" />
+    </LinearLayout>
+  </ScrollView>
+</LinearLayout>

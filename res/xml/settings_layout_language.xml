@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <PreferenceCategory android:title="@string/pref_category_suggestions">
+    <SwitchPreference
+        android:key="autocapitalisation"
+        android:defaultValue="false"
+        android:title="@string/pref_autocapitalisation_title"
+        android:summary="@string/pref_autocapitalisation_summary" />
+    <SwitchPreference
+        android:key="suggestions"
+        android:defaultValue="true"
+        android:title="@string/pref_suggestions_title"
+        android:summary="@string/pref_suggestions_summary" />
+    <SwitchPreference
+        android:key="space_bar_auto_complete"
+        android:defaultValue="false"
+        android:title="@string/pref_space_bar_auto_complete_title"
+        android:summary="@string/pref_space_bar_auto_complete_summary" />
+    <SwitchPreference
+        android:key="suggestions_add_space"
+        android:defaultValue="true"
+        android:title="@string/pref_suggestions_add_space_title"
+        android:summary="@string/pref_suggestions_add_space_summary" />
+  </PreferenceCategory>
+</PreferenceScreen>

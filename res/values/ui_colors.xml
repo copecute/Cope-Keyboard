@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="ui_background">#F4F6FA</color>
+  <color name="ui_surface">#FFFFFF</color>
+  <color name="ui_surface_variant">#EBF0F7</color>
+  <color name="ui_accent">#2563EB</color>
+  <color name="ui_accent_soft">#DBEAFE</color>
+  <color name="ui_accent_text">#1E40AF</color>
+  <color name="ui_text_primary">#0F172A</color>
+  <color name="ui_text_secondary">#475569</color>
+  <color name="ui_border">#DCE3EE</color>
+  <color name="ui_status_ok_bg">#DCFCE7</color>
+  <color name="ui_status_ok_fg">#166534</color>
+  <color name="ui_status_warn_bg">#FEF3C7</color>
+  <color name="ui_status_warn_fg">#92400E</color>
+  <color name="ui_fab_bg">#2563EB</color>
+  <color name="ui_fab_fg">#FFFFFF</color>
+</resources>

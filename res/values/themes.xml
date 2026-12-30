@@ -86,25 +86,27 @@
   </style>
   <style name="Light" parent="BaseTheme">
     <item name="android:isLightTheme">true</item>
-    <item name="colorKeyboard">#e3e3e3</item>
-    <item name="colorKey">#cccccc</item>
-    <item name="colorKeyActivated">#e3e3e3</item>
-    <item name="colorKeyAction">#d9d9d9</item>
-    <item name="colorKeySpaceBar">#dedede</item>
-    <item name="keyBorderWidth">0.6dp</item>
+    <item name="colorKeyboard">#FFE0E0E0</item>
+    <item name="colorKey">#FFFFFFFF</item>
+    <item name="colorKeyActivated">#FFE9ECEF</item>
+    <item name="colorKeyAction">#FFEDEDED</item>
+    <item name="colorKeySpaceBar">#FFFFFFFF</item>
+    <item name="keyBorderRadius">6dp</item>
+    <item name="keyBorderWidth">0.5dp</item>
     <item name="keyBorderWidthActivated">0dp</item>
-    <item name="keyBorderWidthAction">0dp</item>
-    <item name="keyBorderWidthSpaceBar">0dp</item>
-    <item name="keyBorderColorLeft">#cccccc</item>
-    <item name="keyBorderColorTop">#eeeeee</item>
-    <item name="keyBorderColorRight">#cccccc</item>
-    <item name="keyBorderColorBottom">#aaaaaa</item>
-    <item name="colorLabel">#000000</item>
-    <item name="colorLabelActivated">#0066cc</item>
-    <item name="colorLabelLocked">#33cc33</item>
-    <item name="colorSubLabel">#333333</item>
-    <item name="emoji_button_bg">#dedede</item>
-    <item name="emoji_color">#000000</item>
+    <item name="keyBorderWidthAction">0.5dp</item>
+    <item name="keyBorderWidthSpaceBar">0.5dp</item>
+    <item name="keyBorderColorLeft">#FFE9ECEF</item>
+    <item name="keyBorderColorTop">#FFF8F9FA</item>
+    <item name="keyBorderColorRight">#FFE9ECEF</item>
+    <item name="keyBorderColorBottom">#FFDDE1E5</item>
+    <item name="colorLabel">#FF1A1A1A</item>
+    <item name="colorLabelPressed">#FF000000</item>
+    <item name="colorLabelActivated">#FF0B66E4</item>
+    <item name="colorLabelLocked">#FF34C759</item>
+    <item name="colorSubLabel">#FF8E959E</item>
+    <item name="emoji_button_bg">#FFEDEDED</item>
+    <item name="emoji_color">#FF1A1A1A</item>
   </style>
   <style name="Black" parent="BaseTheme">
     <item name="android:isLightTheme">false</item>
@@ -372,4 +374,42 @@
     <item name="emoji_button_bg">#3B2D50</item>
     <item name="emoji_color">#FFFFFF</item>
   </style>
+  <string-array name="builtin_theme_values">
+    <item>light</item>
+    <item>dark</item>
+    <item>black</item>
+    <item>altblack</item>
+    <item>white</item>
+    <item>epaper</item>
+    <item>desert</item>
+    <item>jungle</item>
+    <item>monetlight</item>
+    <item>monetdark</item>
+    <item>rosepine</item>
+    <item>everforestlight</item>
+    <item>cobalt</item>
+    <item>pine</item>
+    <item>epaperblack</item>
+    <item>dracula</item>
+    <item>gradientpurplepink</item>
+  </string-array>
+  <string-array name="builtin_theme_entries">
+    <item>@string/pref_theme_e_light</item>
+    <item>@string/pref_theme_e_dark</item>
+    <item>@string/pref_theme_e_black</item>
+    <item>@string/pref_theme_e_altblack</item>
+    <item>@string/pref_theme_e_white</item>
+    <item>@string/pref_theme_e_epaper</item>
+    <item>@string/pref_theme_e_desert</item>
+    <item>@string/pref_theme_e_jungle</item>
+    <item>@string/pref_theme_e_monetlight</item>
+    <item>@string/pref_theme_e_monetdark</item>
+    <item>@string/pref_theme_e_rosepine</item>
+    <item>@string/pref_theme_e_everforestlight</item>
+    <item>@string/pref_theme_e_cobalt</item>
+    <item>@string/pref_theme_e_pine</item>
+    <item>@string/pref_theme_e_epaperblack</item>
+    <item>@string/pref_theme_e_dracula</item>
+    <item>@string/pref_theme_e_gradientpurplepink</item>
+  </string-array>
 </resources>

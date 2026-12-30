@@ -1,25 +1,317 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:fitsSystemWindows="true">
-  <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:orientation="vertical">
-    <TextView style="@style/paragraph" android:text="@string/launcher_description"/>
-    <Button style="@style/paragraph" android:text="@string/launcher_button_imesettings" android:onClick="launch_imesettings" android:layout_width="wrap_content"/>
-    <Button style="@style/paragraph" android:text="@string/launcher_button_imepicker" android:onClick="launch_imepicker" android:layout_width="wrap_content"/>
-    <Button style="@style/paragraph" android:text="@string/launcher_button_dictionaries" android:onClick="launch_dictionaries_activity" android:layout_width="wrap_content"/>
-    <LinearLayout style="@style/anim_box">
-      <ImageView style="@style/anim" android:id="@+id/launcher_anim_swipe" android:background="@drawable/doc_key_u" android:src="@drawable/doc_anim_swipe"/>
-      <TextView style="@style/anim_text" android:text="@string/launcher_anim_7"/>
-    </LinearLayout>
-    <LinearLayout style="@style/anim_box">
-      <ImageView style="@style/anim" android:id="@+id/launcher_anim_circle" android:background="@drawable/doc_key_g" android:src="@drawable/doc_anim_circle"/>
-      <TextView style="@style/anim_text" android:text="@string/launcher_anim_g"/>
-    </LinearLayout>
-    <LinearLayout style="@style/anim_box">
-      <ImageView style="@style/anim" android:id="@+id/launcher_anim_round_trip" android:background="@drawable/doc_key_g" android:src="@drawable/doc_anim_round_trip"/>
-      <TextView style="@style/anim_text" android:text="@string/launcher_anim_dash"/>
-    </LinearLayout>
-    <TextView android:id="@+id/launcher_tryhere_text" style="@style/paragraph" android:text="@string/launcher_tryhere"/>
-    <EditText android:id="@+id/launcher_tryhere_area" style="@style/paragraph" android:inputType="text" android:hint="@string/launcher_tryhere_hint" android:importantForAutofill="no"/>
-    <TextView style="@style/paragraph" android:text="@string/launcher_sourcecode"/>
-    <TextView style="@style/paragraph" android:text="@string/launcher_repo_url" android:autoLink="web" android:linksClickable="true"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ui_background"
+    android:orientation="vertical">
+
+  <LinearLayout
+      android:id="@+id/launcher_toolbar"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@color/ui_surface"
+      android:elevation="2dp"
+      android:gravity="center_vertical"
+      android:minHeight="56dp"
+      android:orientation="horizontal"
+      android:paddingHorizontal="16dp">
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="@string/app_name"
+        android:textColor="@color/ui_text_primary"
+        android:textSize="19sp"
+        android:textStyle="bold" />
+
+    <ImageButton
+        android:id="@+id/launcher_toolbar_settings_btn"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@null"
+        android:onClick="launch_settings_activity"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/cog_outline"
+        android:tint="@color/ui_text_primary" />
   </LinearLayout>
-</ScrollView>
+
+  <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/ui_border" />
+
+  <ScrollView
+      android:id="@+id/launcher_scroll"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:background="@color/ui_background"
+      android:clipToPadding="false"
+      android:fillViewport="true"
+      android:paddingBottom="88dp">
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:paddingTop="20dp"
+      android:paddingBottom="16dp">
+
+    <!-- App Language Selector Card -->
+    <LinearLayout
+        android:id="@+id/launcher_lang_card"
+        style="@style/ui_card"
+        android:clickable="true"
+        android:focusable="true"
+        android:onClick="pick_app_language"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+      <ImageView
+          android:layout_width="22dp"
+          android:layout_height="22dp"
+          android:src="@drawable/ic_settings_languages"
+          android:tint="@color/ui_accent" />
+
+      <TextView
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="12dp"
+          android:layout_weight="1"
+          android:text="@string/welcome_language_label"
+          android:textColor="@color/ui_text_primary"
+          android:textSize="14sp"
+          android:textStyle="bold" />
+
+      <TextView
+          android:id="@+id/launcher_lang_value"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:textColor="@color/ui_accent_text"
+          android:textSize="13sp"
+          android:textStyle="bold" />
+
+      <ImageView
+          android:layout_width="18dp"
+          android:layout_height="18dp"
+          android:layout_marginStart="4dp"
+          android:src="@drawable/ic_chevron_right"
+          android:tint="@color/ui_text_secondary" />
+    </LinearLayout>
+
+    <!-- Welcome Hero card -->
+    <LinearLayout style="@style/ui_card">
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:gravity="center_vertical"
+          android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@mipmap/ic_launcher" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+          <TextView
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="@string/welcome_title"
+              android:textColor="@color/ui_text_primary"
+              android:textSize="20sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="4dp"
+              android:text="@string/welcome_subtitle"
+              android:textColor="@color/ui_text_secondary"
+              android:textSize="13sp" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="14dp"
+          android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/launcher_status_enabled_badge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="7dp"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/launcher_status_selected_badge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="7dp"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+      </LinearLayout>
+    </LinearLayout>
+
+    <!-- 3-Step Setup Card -->
+    <LinearLayout style="@style/ui_card">
+      <TextView
+          style="@style/ui_section_title"
+          android:text="@string/launcher_setup_title" />
+
+      <TextView
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="@string/welcome_step1_label"
+          android:textColor="@color/ui_text_secondary"
+          android:textSize="13sp" />
+
+      <Button
+          android:id="@+id/launcher_btn_enable"
+          style="@style/ui_btn_primary"
+          android:layout_marginBottom="12dp"
+          android:onClick="launch_imesettings"
+          android:text="@string/launcher_button_imesettings" />
+
+      <TextView
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="@string/welcome_step2_label"
+          android:textColor="@color/ui_text_secondary"
+          android:textSize="13sp" />
+
+      <Button
+          android:id="@+id/launcher_btn_select"
+          style="@style/ui_btn_primary"
+          android:layout_marginBottom="12dp"
+          android:onClick="launch_imepicker"
+          android:text="@string/launcher_button_imepicker" />
+
+      <TextView
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="@string/welcome_step3_label"
+          android:textColor="@color/ui_text_secondary"
+          android:textSize="13sp" />
+
+      <Button
+          android:id="@+id/launcher_btn_settings"
+          style="@style/ui_btn_primary"
+          android:onClick="launch_settings_activity"
+          android:text="@string/launcher_button_settings" />
+    </LinearLayout>
+
+    <!-- Gestures guide card -->
+    <LinearLayout style="@style/ui_card">
+      <TextView
+          style="@style/ui_section_title"
+          android:text="@string/launcher_gestures_title" />
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:paddingVertical="8dp">
+        <ImageView
+            android:id="@+id/launcher_anim_swipe"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:background="@drawable/doc_key_u"
+            android:src="@drawable/doc_anim_swipe" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:text="@string/launcher_anim_7"
+            android:textColor="@color/ui_text_primary"
+            android:textSize="14sp" />
+      </LinearLayout>
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:paddingVertical="8dp">
+        <ImageView
+            android:id="@+id/launcher_anim_circle"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:background="@drawable/doc_key_g"
+            android:src="@drawable/doc_anim_circle" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:text="@string/launcher_anim_g"
+            android:textColor="@color/ui_text_primary"
+            android:textSize="14sp" />
+      </LinearLayout>
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:paddingVertical="8dp">
+        <ImageView
+            android:id="@+id/launcher_anim_round_trip"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:background="@drawable/doc_key_g"
+            android:src="@drawable/doc_anim_round_trip" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:text="@string/launcher_anim_dash"
+            android:textColor="@color/ui_text_primary"
+            android:textSize="14sp" />
+      </LinearLayout>
+    </LinearLayout>
+
+    <!-- About card -->
+    <LinearLayout style="@style/ui_card">
+      <TextView
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="@string/launcher_sourcecode"
+          android:textColor="@color/ui_text_secondary"
+          android:textSize="13sp" />
+
+      <TextView
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="6dp"
+          android:autoLink="web"
+          android:linksClickable="true"
+          android:text="@string/launcher_repo_url"
+          android:textSize="13sp" />
+    </LinearLayout>
+  </LinearLayout>
+  </ScrollView>
+</LinearLayout>

@@ -1,4 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content" android:gravity="center">
-  <View android:layout_width="@dimen/pref_button_size" android:layout_height="@dimen/pref_button_size" android:background="@android:drawable/ic_menu_add"/>
-</LinearLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="4dp">
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@drawable/ui_button_secondary_bg"
+      android:gravity="center"
+      android:minHeight="48dp"
+      android:paddingHorizontal="16dp"
+      android:paddingVertical="8dp">
+
+    <View
+        android:layout_width="@dimen/pref_button_size"
+        android:layout_height="@dimen/pref_button_size"
+        android:background="@android:drawable/ic_menu_add" />
+  </LinearLayout>
+</FrameLayout>
